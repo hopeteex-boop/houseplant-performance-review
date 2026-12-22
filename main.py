@@ -37,10 +37,13 @@ def validate(line: str) -> None:
     assert "11-day August absence" in line, "the long absence, on record"
     assert "3 yellow leaves" in line, "the damage, counted"
 
-    # The verdict lands last.
+    # The verdict lands last, and the numbers must convict on their own:
+    # actual waterings below a third of target, or the downgrade is unfair.
     assert line.endswith("downgraded from 'plant parent' to 'occasional rain event'."), (
         "close on the downgrade"
     )
+    assert 17 * 3 < 52, "actual must be under a third of target"
+    assert "effective immediately" in line, "the downgrade is not a suggestion"
 
 
 def main() -> None:
